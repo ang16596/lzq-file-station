@@ -1,0 +1,22 @@
+proxies:
+  - name: Altare-lang10-SG
+    type: vless
+    server: lang10.ccwu.cc
+    port: 443
+    uuid: 1e4ea6ee-c847-4c19-afa5-d0bacd7ed7f3
+    network: ws
+    tls: true
+    udp: true
+    servername: lang10.ccwu.cc
+    client-fingerprint: chrome
+    alpn: [http/1.1]
+    packet-encoding: xudp
+    ws-opts:
+      path: /lang10ws
+      headers: {Host: lang10.ccwu.cc}
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies: [Altare-lang10-SG]
+rules:
+  - MATCH,PROXY
